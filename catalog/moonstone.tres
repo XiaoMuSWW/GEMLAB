@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="GemSpecimen" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://ui/specimen.gd" id="1"]
+[ext_resource type="ArrayMesh" path="res://addons/gemlab/meshes/moonstone.res" id="2"]
+[ext_resource type="ShaderMaterial" path="res://addons/gemlab/materials/moonstone.tres" id="3"]
+[ext_resource type="Texture2D" path="res://ui/moonstone.png" id="4"]
+
+[resource]
+resource_name = "月光石"
+script = ExtResource("1")
+"中文名" = "月光石"
+"英文名" = "MOONSTONE"
+"切型" = "椭圆弧面"
+"特征标题" = "月光效应"
+"观察提示" = "把弧顶转向光源，薄层间散射的\n蓝白光晕像是从石头内部浮起。"
+"滑杆名称" = "蓝晕强度"
+mesh = ExtResource("2")
+material = ExtResource("3")
+thumbnail = ExtResource("4")
+"初始角度" = Vector3(58, 9, -18)
+"展示比例" = 0.98
+"悬浮高度" = 0
+"反光颜色" = Color(0.502, 0.788, 0.988, 1)
+"透光强度" = 0.45
+"启用闪光" = false
+"重影参照线" = false
+"图标" = "moon"
+"滑杆参数" = "effect_strength"
+"对照参数" = "effect_strength"
+"最小值" = 0
+"最大值" = 1
+"小数位" = 2

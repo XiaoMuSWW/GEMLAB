@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="GemSpecimen" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://ui/specimen.gd" id="1"]
+[ext_resource type="ArrayMesh" path="res://addons/gemlab/meshes/tiger_eye.res" id="2"]
+[ext_resource type="ShaderMaterial" path="res://addons/gemlab/materials/tiger_eye.tres" id="3"]
+[ext_resource type="Texture2D" path="res://ui/tiger_eye.png" id="4"]
+
+[resource]
+resource_name = "虎眼石"
+script = ExtResource("1")
+"中文名" = "虎眼石"
+"英文名" = "TIGER’S EYE"
+"切型" = "长椭圆弧面"
+"特征标题" = "猫眼效应"
+"观察提示" = "顺着纤维看金褐色纹理。转动时\n一束窄光带沿着表面滑动。"
+"滑杆名称" = "光带强度"
+mesh = ExtResource("2")
+material = ExtResource("3")
+thumbnail = ExtResource("4")
+"初始角度" = Vector3(59, 1, -25)
+"展示比例" = 0.95
+"悬浮高度" = 0
+"反光颜色" = Color(0.800, 0.439, 0.129, 1)
+"透光强度" = 0.45
+"启用闪光" = false
+"重影参照线" = false
+"图标" = "eye"
+"滑杆参数" = "effect_strength"
+"对照参数" = "effect_strength"
+"最小值" = 0
+"最大值" = 1
+"小数位" = 2

@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="ArrayMesh" path="res://addons/gemlab/meshes/agate.res" id="1_mesh"]
+[ext_resource type="ShaderMaterial" path="res://addons/gemlab/materials/agate.tres" id="2_optics"]
+
+[node name="Agate" type="MeshInstance3D"]
+mesh = ExtResource("1_mesh")
+material_override = ExtResource("2_optics")
+cast_shadow = 0

@@ -1,0 +1,101 @@
+// Smooth stones. Domains are attached to the object. Only the illumination
+// and the direction-dependent response change when the specimen turns.
+float bell(float x) { return exp(-x*x); }
+vec3 palette(float h) {
+	return pow(0.5+0.5*cos(TAU*(h+vec3(0.0,0.66667,0.33333))),vec3(2.6));
+}
+
+// Closest cell in a slightly warped patchwork. z is an independent orientation.
+vec3 mosaic(vec2 uv, float layer) {
+	vec2 tile=floor(uv);
+	vec3 best=vec3(10.0);
+	for(int i=-1;i<=1;i++){
+		for(int j=-1;j<=1;j++){
+			vec2 off=vec2(float(i),float(j));
+			vec3 key=vec3(tile+off,layer);
+			vec2 dp=off+0.1+0.8*vec2(hash3(key),hash3(key+3.2))-fract(uv);
+			float d=dot(dp,dp);
+			if(d<best.x){best=vec3(d,hash3(key+6.1),hash3(key+8.7));}
+		}
+	}
+	return best;
+}
+vec3 polished(vec3 p,vec3 n,vec3 eye,vec3 light){
+	vec3 half_v=normalize(eye+light);
+	vec3 q=n-0.78*half_v;
+	vec3 depth=p-0.11*eye;
+	float haze=noise3(depth*3.3)+0.34*noise3(depth*8.7)+0.11*noise3(depth*27.0);
+	float lambert=0.54+0.46*dot(n,light);
+	float facing=max(dot(n,eye),0.0);
+	float power=effect_strength;
+	vec3 tone=vec3(0.0);
+	vec3 flash=vec3(0.0);
+	if(phenomenon==1){
+		// Three families of needles intersect in a moving six-rayed star.
+		tone=mix(vec3(0.002,0.008,0.055),vec3(0.038,0.145,0.62),haze*0.63);
+		float star=0.0;
+		for(int j=0;j<3;j++){
+			float a=PI*float(j)/3.0+0.18;
+			vec2 axis=vec2(cos(a),sin(a));
+			float r=dot(q.xz,axis);
+			float silk=noise3(vec3(210.0*dot(p.xz,axis),p.y*9.0,a));
+			star+=(0.83+0.34*silk)*(0.97*bell(65.0*r)+0.22*bell(19.0*r)+0.06*bell(6.0*r));
+		}
+		flash=vec3(0.87,0.94,1.2)*star*power*exp(-1.75*dot(q,q));
+	}else if(phenomenon==2){
+		// Overlapping domains approximate angle-dependent play of color.
+		vec2 uv=depth.xz+depth.y*vec2(0.27,-0.23);
+		uv+=0.072*vec2(noise3(p*9.0),noise3(8.0*p+11.0))+0.022*noise3(27.0*p);
+		tone=vec3(0.004,0.009,0.025)*(0.51+1.45*haze);
+		for(int j=0;j<3;j++){
+			float k=float(j);
+			vec3 cell=mosaic(uv*vec2(5.5,7.0)*(1.0+k*k)+0.19*k*eye.xz,k);
+			float shift=dot(half_v,normalize(vec3(cell.y-0.5,0.66,cell.z-0.5)));
+			float hue=0.86*cell.y+1.47*shift+0.055*haze;
+			float shine=0.025+1.36*pow(max(0.0,cos(11.0*shift+TAU*cell.z)),4.0);
+			float mask=(1.0-smoothstep(0.06,0.49,cell.x))*smoothstep(0.16,0.71,cell.z+haze*0.15);
+			flash+=palette(hue)*mask*shine*power/(1.0+0.62*k);
+		}
+		flash*=0.57+0.6*noise3(p*80.0);
+	}else if(phenomenon==3){
+		float mist=noise3(vec3(depth.x*3.0,depth.y*17.0,depth.z*5.0)+1.6*haze);
+		tone=vec3(0.13,0.16,0.225)*(0.45+0.7*haze+0.28*mist);
+		tone+=vec3(0.4,0.31,0.19)*pow(1.0-facing,2.0);
+		float halo=bell(1.9*(q.x+0.38*q.z))*bell(q.z*1.29);
+		flash=power*(vec3(0.007,0.28,1.62)*halo+vec3(0.19,0.48,0.98)*pow(halo,5.0))*(0.74+0.5*mist);
+	}else if(phenomenon==4){
+		float strip=p.z+0.06*sin(p.x*3.1+p.z*4.0)+0.013*haze;
+		float fibre=noise3(vec3(strip*197.0,p.x*2.0,p.y*2.0));
+		float band=noise3(vec3(strip*13.0,p.x*0.56,0.5));
+		float fine=0.45+0.74*fibre+0.24*noise3(vec3(strip*630.0,p.x*4.0,2));
+		tone=mix(vec3(0.021,0.005,0.002),vec3(0.5,0.16,0.013),band*band)*fine;
+		float r=q.x+0.27*q.z+0.21*(band-0.5);
+		flash=vec3(1.35,0.66,0.12)*power*fine*(0.16+band)*(bell(11.0*r)+0.39*bell(4.0*r));
+	}else{
+		bool copper=phenomenon==5;
+		float grain=noise3(p*54.0);
+		if(copper){
+			tone=mix(vec3(0.34,0.036,0.009),vec3(0.97,0.32,0.086),0.58*haze);
+			tone*=0.58+0.41*grain+0.46*(1.0-facing);
+		}else{
+			tone=mix(vec3(0.003,0.009,0.076),vec3(0.012,0.068,0.52),smoothstep(0.2,1.32,haze));
+			float vein=abs(p.z+0.46*p.x+0.68*(haze-0.5)+0.043*grain);
+			tone=mix(tone,vec3(0.73,0.72,0.66),0.56*bell(39.0*vein)*smoothstep(0.2,0.63,grain));
+			tone*=0.72+0.45*grain;
+		}
+		for(int j=0;j<2;j++){
+			float k=float(j);
+			vec3 grain_pos=(p-(copper?0.02*k:0.0)*eye)*vec3(21.0,13.0,24.0)*(1.0+1.48*k);
+			vec3 cell=floor(grain_pos);
+			vec3 center=0.25+0.5*vec3(hash3(cell+5.1),hash3(cell+2.5),hash3(cell+17.2));
+			float size=(copper?0.23:0.32)*(0.4+0.85*hash3(cell+9.8));
+			float flake=(1.0-smoothstep(size*0.55,size,length(fract(grain_pos)-center)))*smoothstep(copper?0.24:0.47,0.91,hash3(cell+6.2)+grain*0.14);
+			float seed=center.y;
+			float facing_flake=dot(half_v,normalize(vec3(sin(TAU*center.z),0.8+seed,cos(TAU*center.z))));
+			float twinkle=pow(max(0.0,facing_flake),38.0);
+			flash+=power*flake*(copper?vec3(1.0,0.42,0.15):vec3(1.3,0.62,0.039))*(0.79+twinkle*13.0);
+		}
+	}
+	return pow(max(tone,vec3(0.0001)),vec3(0.38+0.62*density))*(0.25+0.85*lambert*light_energy)*(0.55+0.45*facing)
+		+flash*(0.39+0.61*lambert)*light_energy;
+}

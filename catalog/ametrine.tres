@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="GemSpecimen" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://ui/specimen.gd" id="1"]
+[ext_resource type="ArrayMesh" path="res://addons/gemlab/meshes/ametrine.res" id="2"]
+[ext_resource type="ShaderMaterial" path="res://addons/gemlab/materials/ametrine.tres" id="3"]
+[ext_resource type="Texture2D" path="res://ui/ametrine.png" id="4"]
+
+[resource]
+resource_name = "紫黄晶"
+script = ExtResource("1")
+"中文名" = "紫黄晶"
+"英文名" = "AMETRINE"
+"切型" = "长阶梯式"
+"特征标题" = "双色分区"
+"观察提示" = "紫晶和黄晶在同一晶体中生长。\n透过台面看两种颜色的交界。"
+"滑杆名称" = "分区对比"
+mesh = ExtResource("2")
+material = ExtResource("3")
+thumbnail = ExtResource("4")
+"初始角度" = Vector3(49, 8, -16)
+"展示比例" = 0.93
+"悬浮高度" = 0
+"反光颜色" = Color(0.694, 0.427, 0.847, 1)
+"透光强度" = 1
+"启用闪光" = true
+"重影参照线" = false
+"图标" = "zone"
+"滑杆参数" = "effect_strength"
+"对照参数" = "effect_strength"
+"最小值" = 0
+"最大值" = 1
+"小数位" = 2

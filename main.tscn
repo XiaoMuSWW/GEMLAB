@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://82yo4nijvmb8"]
+
+[ext_resource type="Script" uid="uid://cma3boemluiij" path="res://main.gd" id="1_main"]
+[ext_resource type="Script" uid="uid://253qvp8twp1x" path="res://stage/plinth.gd" id="2_stand"]
+[ext_resource type="Shader" uid="uid://bkwcn8u50bvjx" path="res://stage/daylight.gdshader" id="3_back"]
+[ext_resource type="Shader" uid="uid://ctki73qnbi1dr" path="res://stage/limestone.gdshader" id="5_stone"]
+[ext_resource type="Script" uid="uid://c0epj71lqvuig" path="res://stage/glints.gd" id="6_fx"]
+[ext_resource type="PackedScene" uid="uid://dqhql4t4hxcw7" path="res://ui/Gallery.tscn" id="7_ui"]
+
+[sub_resource type="Environment" id="Room"]
+background_mode = 1
+background_color = Color(0.86, 0.824, 0.79, 1)
+ambient_light_source = 1
+reflected_light_source = 1
+
+[sub_resource type="ShaderMaterial" id="Mat_ground"]
+render_priority = -120
+shader = ExtResource("3_back")
+shader_parameter/pedestal = true
+shader_parameter/footprint = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/viewport_ratio = Vector2(0, 0)
+shader_parameter/gauge = false
+shader_parameter/sight = Vector2(0, 0)
+shader_parameter/world_scale = Vector2(0, 0)
+shader_parameter/loupe_center = Vector2(0, 0)
+shader_parameter/loupe_extent = Vector2(0, 0)
+
+[sub_resource type="QuadMesh" id="Quad"]
+material = SubResource("Mat_ground")
+size = Vector2(2, 2)
+
+[sub_resource type="ShaderMaterial" id="Mat_stand"]
+render_priority = 0
+shader = ExtResource("5_stone")
+shader_parameter/cast_color = Vector3(0.77, 0.87, 1)
+shader_parameter/transmission = 1.0
+shader_parameter/azimuth = 0.0
+
+[node name="Main" type="Node2D" unique_id=571187913]
+script = ExtResource("1_main")
+
+[node name="Display" type="Node3D" parent="." unique_id=432141344]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Display" unique_id=1637986134]
+environment = SubResource("Room")
+
+[node name="Sun" type="DirectionalLight3D" parent="Display" unique_id=1643799854]
+transform = Transform3D(0.5403023, 0.7080734, -0.45464867, 0, 0.5403023, 0.84147096, 0.84147096, -0.45464867, 0.29192656, 0, 0, 0)
+light_color = Color(1, 0.96, 0.88, 1)
+
+[node name="Camera" type="Camera3D" parent="Display" unique_id=395004488]
+transform = Transform3D(1, 0, 0, 0, 0.9915619, 0.12963414, 0, -0.12963414, 0.9915619, 0, 1, 8.3)
+current = true
+fov = 23.0
+
+[node name="Daylight" type="MeshInstance3D" parent="Display" unique_id=302492355]
+extra_cull_margin = 100.0
+mesh = SubResource("Quad")
+
+[node name="Plinth" type="MeshInstance3D" parent="Display" unique_id=1679603988]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.01, 0)
+material_override = SubResource("Mat_stand")
+script = ExtResource("2_stand")
+
+[node name="Stone" type="MeshInstance3D" parent="Display" unique_id=132262591]
+
+[node name="Glints" type="Node3D" parent="Display" unique_id=93074586]
+visible = false
+script = ExtResource("6_fx")
+
+[node name="Overlay" type="CanvasLayer" parent="." unique_id=158420152]
+
+[node name="Gallery" parent="Overlay" unique_id=1538026174 instance=ExtResource("7_ui")]
+texture_filter = 4
+"光照名称" = PackedStringArray("自然日光", "阴天漫射", "黄昏暖光", "白炽灯光")
+"工具提示" = PackedStringArray("观察镜  L", "旋转  Space", "复位  R")
+"调节名称" = PackedStringArray("光照方位", "折射率", "粗糙度", "吸收强度", "色散 B–G", "火彩增益")

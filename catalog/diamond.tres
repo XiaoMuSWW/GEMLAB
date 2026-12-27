@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="GemSpecimen" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://ui/specimen.gd" id="1"]
+[ext_resource type="ArrayMesh" path="res://addons/gemlab/meshes/diamond.res" id="2"]
+[ext_resource type="ShaderMaterial" path="res://addons/gemlab/materials/diamond.tres" id="3"]
+[ext_resource type="Texture2D" path="res://ui/diamond.png" id="4"]
+
+[resource]
+resource_name = "钻石"
+script = ExtResource("1")
+"中文名" = "钻石"
+"英文名" = "DIAMOND"
+"切型" = "圆形明亮式"
+"特征标题" = "火彩"
+"观察提示" = "轻转钻石，追踪冠部的彩光。\n白光穿过刻面，分出不同颜色。"
+"滑杆名称" = "色散 B–G"
+mesh = ExtResource("2")
+material = ExtResource("3")
+thumbnail = ExtResource("4")
+"初始角度" = Vector3(25, 2, -11)
+"展示比例" = 1.02
+"悬浮高度" = 0.045
+"反光颜色" = Color(0.769, 0.871, 1.000, 1)
+"透光强度" = 1
+"启用闪光" = true
+"重影参照线" = false
+"图标" = "disp"
+"滑杆参数" = "dispersion"
+"对照参数" = "fire_gain"
+"最小值" = 0
+"最大值" = 0.085
+"小数位" = 3

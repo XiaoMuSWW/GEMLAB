@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://dqhql4t4hxcw7"]
+
+[ext_resource type="Script" path="res://ui/gallery.gd" id="ui"]
+[ext_resource type="Shader" uid="uid://uvjdr73k542m" path="res://main.tres" id="6_5vw27"]
+[ext_resource type="Texture2D" uid="uid://bpfj84fpfffua" path="res://godot-engine-svgrepo-com.svg" id="7_kek77"]
+[ext_resource type="Script" path="res://ui/specimen.gd" id="spec"]
+[ext_resource type="Resource" path="res://catalog/diamond.tres" id="diamond"]
+[ext_resource type="Resource" path="res://catalog/ruby.tres" id="ruby"]
+[ext_resource type="Resource" path="res://catalog/emerald.tres" id="emerald"]
+[ext_resource type="Resource" path="res://catalog/calcite.tres" id="calcite"]
+[ext_resource type="Resource" path="res://catalog/agate.tres" id="agate"]
+[ext_resource type="Resource" path="res://catalog/star_sapphire.tres" id="star_sapphire"]
+[ext_resource type="Resource" path="res://catalog/black_opal.tres" id="black_opal"]
+[ext_resource type="Resource" path="res://catalog/moonstone.tres" id="moonstone"]
+[ext_resource type="Resource" path="res://catalog/tiger_eye.tres" id="tiger_eye"]
+[ext_resource type="Resource" path="res://catalog/sunstone.tres" id="sunstone"]
+[ext_resource type="Resource" path="res://catalog/lapis.tres" id="lapis"]
+[ext_resource type="Resource" path="res://catalog/watermelon.tres" id="watermelon"]
+[ext_resource type="Resource" path="res://catalog/ametrine.tres" id="ametrine"]
+[ext_resource type="Resource" path="res://catalog/alexandrite.tres" id="alexandrite"]
+[ext_resource type="Resource" path="res://catalog/tanzanite.tres" id="tanzanite"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yeilb"]
+shader = ExtResource("6_5vw27")
+
+[node name="Gallery" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("ui")
+"标本列表" = Array[ExtResource("spec")]([ExtResource("diamond"), ExtResource("ruby"), ExtResource("emerald"), ExtResource("calcite"), ExtResource("agate"), ExtResource("star_sapphire"), ExtResource("black_opal"), ExtResource("moonstone"), ExtResource("tiger_eye"), ExtResource("sunstone"), ExtResource("lapis"), ExtResource("watermelon"), ExtResource("ametrine"), ExtResource("alexandrite"), ExtResource("tanzanite")])
+"标题" = "宝石"
+
+[node name="GodotLogo" type="Sprite2D" parent="." unique_id=2047282750]
+material = SubResource("ShaderMaterial_yeilb")
+texture = ExtResource("7_kek77")

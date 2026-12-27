@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="GemSpecimen" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://ui/specimen.gd" id="1"]
+[ext_resource type="ArrayMesh" path="res://addons/gemlab/meshes/lapis.res" id="2"]
+[ext_resource type="ShaderMaterial" path="res://addons/gemlab/materials/lapis.tres" id="3"]
+[ext_resource type="Texture2D" path="res://ui/lapis.png" id="4"]
+
+[resource]
+resource_name = "青金石"
+script = ExtResource("1")
+"中文名" = "青金石"
+"英文名" = "LAPIS LAZULI"
+"切型" = "扁圆弧面"
+"特征标题" = "黄铁矿斑点"
+"观察提示" = "深蓝中闪金光的是黄铁矿晶粒。\n转动时，白色方解石脉仍柔和。"
+"滑杆名称" = "金斑强度"
+mesh = ExtResource("2")
+material = ExtResource("3")
+thumbnail = ExtResource("4")
+"初始角度" = Vector3(60, -6, 12)
+"展示比例" = 0.98
+"悬浮高度" = 0
+"反光颜色" = Color(0.176, 0.333, 0.831, 1)
+"透光强度" = 0.45
+"启用闪光" = false
+"重影参照线" = false
+"图标" = "fleck"
+"滑杆参数" = "effect_strength"
+"对照参数" = "effect_strength"
+"最小值" = 0
+"最大值" = 1
+"小数位" = 2

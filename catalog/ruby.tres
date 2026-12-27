@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="GemSpecimen" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://ui/specimen.gd" id="1"]
+[ext_resource type="ArrayMesh" path="res://addons/gemlab/meshes/ruby.res" id="2"]
+[ext_resource type="ShaderMaterial" path="res://addons/gemlab/materials/ruby.tres" id="3"]
+[ext_resource type="Texture2D" path="res://ui/ruby.png" id="4"]
+
+[resource]
+resource_name = "红宝石"
+script = ExtResource("1")
+"中文名" = "红宝石"
+"英文名" = "RUBY"
+"切型" = "椭圆混合式"
+"特征标题" = "铬致荧光"
+"观察提示" = "铬离子吸收紫外光后发出红光。\n按住对照，看暗部的红色变化。"
+"滑杆名称" = "荧光增益"
+mesh = ExtResource("2")
+material = ExtResource("3")
+thumbnail = ExtResource("4")
+"初始角度" = Vector3(60, 4, 9)
+"展示比例" = 0.95
+"悬浮高度" = 0
+"反光颜色" = Color(1.000, 0.024, 0.039, 1)
+"透光强度" = 1
+"启用闪光" = true
+"重影参照线" = false
+"图标" = "glow"
+"滑杆参数" = "fluorescence"
+"对照参数" = "fluorescence"
+"最小值" = 0
+"最大值" = 1
+"小数位" = 2

@@ -1,0 +1,11 @@
+[gd_resource type="VisualShader" format=3 uid="uid://uvjdr73k542m"]
+
+[sub_resource type="VisualShaderNodeColorConstant" id="VisualShaderNodeColorConstant_ci82a"]
+constant = Color(0.22500001, 0.5224999, 0.75, 1)
+
+[resource]
+mode = 1
+flags/light_only = false
+nodes/fragment/1/node = SubResource("VisualShaderNodeColorConstant_ci82a")
+nodes/fragment/1/position = Vector2(160, 160)
+nodes/fragment/connections = PackedInt32Array(1, 0, 0, 0)

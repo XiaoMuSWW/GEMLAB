@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="GemSpecimen" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://ui/specimen.gd" id="1"]
+[ext_resource type="ArrayMesh" path="res://addons/gemlab/meshes/emerald.res" id="2"]
+[ext_resource type="ShaderMaterial" path="res://addons/gemlab/materials/emerald.tres" id="3"]
+[ext_resource type="Texture2D" path="res://ui/emerald.png" id="4"]
+
+[resource]
+resource_name = "祖母绿"
+script = ExtResource("1")
+"中文名" = "祖母绿"
+"英文名" = "EMERALD"
+"切型" = "祖母绿式"
+"特征标题" = "花园状包裹体"
+"观察提示" = "用观察镜看台面下方，寻找\n像枝叶般交叠的细小包裹体。"
+"滑杆名称" = "包裹体强度"
+mesh = ExtResource("2")
+material = ExtResource("3")
+thumbnail = ExtResource("4")
+"初始角度" = Vector3(41, 0, -16)
+"展示比例" = 0.91
+"悬浮高度" = 0
+"反光颜色" = Color(0.020, 0.871, 0.463, 1)
+"透光强度" = 1
+"启用闪光" = true
+"重影参照线" = false
+"图标" = "branch"
+"滑杆参数" = "inclusions"
+"对照参数" = "inclusions"
+"最小值" = 0
+"最大值" = 1
+"小数位" = 2

@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="GemSpecimen" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://ui/specimen.gd" id="1"]
+[ext_resource type="ArrayMesh" path="res://addons/gemlab/meshes/watermelon.res" id="2"]
+[ext_resource type="ShaderMaterial" path="res://addons/gemlab/materials/watermelon.tres" id="3"]
+[ext_resource type="Texture2D" path="res://ui/watermelon.png" id="4"]
+
+[resource]
+resource_name = "西瓜碧玺"
+script = ExtResource("1")
+"中文名" = "西瓜碧玺"
+"英文名" = "WATERMELON TOURMALINE"
+"切型" = "长八角混合式"
+"特征标题" = "粉绿分带"
+"观察提示" = "沿长边看，粉色晶心与两端的\n翠绿之间，隔着一线浅色。"
+"滑杆名称" = "色带对比"
+mesh = ExtResource("2")
+material = ExtResource("3")
+thumbnail = ExtResource("4")
+"初始角度" = Vector3(55, -7, -16)
+"展示比例" = 0.92
+"悬浮高度" = 0
+"反光颜色" = Color(0.976, 0.529, 0.549, 1)
+"透光强度" = 1
+"启用闪光" = false
+"重影参照线" = false
+"图标" = "zone"
+"滑杆参数" = "effect_strength"
+"对照参数" = "effect_strength"
+"最小值" = 0
+"最大值" = 1
+"小数位" = 2

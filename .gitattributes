@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.res binary
+*.hdr binary
+*.ttf binary
+*.png binary
+*.zip binary
