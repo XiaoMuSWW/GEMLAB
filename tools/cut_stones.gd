@@ -3,7 +3,7 @@
 extends SceneTree
 
 const Fit := preload("res://addons/gemlab/optics/fit.gd")
-const NAMES := ["diamond","ruby","emerald","calcite","agate","star_sapphire","black_opal","moonstone","tiger_eye","sunstone","lapis","watermelon","ametrine","alexandrite","tanzanite","labradorite","malachite","turquoise","amber"]
+const NAMES := ["diamond","ruby","emerald","calcite","agate","star_sapphire","black_opal","moonstone","tiger_eye","sunstone","lapis","watermelon","ametrine","alexandrite","tanzanite","labradorite","malachite","turquoise","amber","pearl"]
 var planes: Array[Plane] = []
 
 func _initialize() -> void:
@@ -45,6 +45,7 @@ func _initialize() -> void:
 			16: mesh=cabochon(Vector3(1.045,0.54,0.76))
 			17: mesh=cabochon(Vector3(0.83,0.52,0.94),2)
 			18: mesh=cabochon(Vector3(1.06,0.69,0.72))
+			19: mesh=cabochon(Vector3.ONE*0.9,0,0.9)
 		if not planes.is_empty():
 			mesh=polyhedron(stretch)
 		var path: String = "res://addons/gemlab/materials/" + NAMES[id] + ".tres"
@@ -212,7 +213,7 @@ func trigonal() -> void:
 			var n:Vector3=(radial+Vector3.UP/tan(deg_to_rad(cut.x))).normalized()
 			planes.append(Plane(n,n.dot(radial*radius+Vector3.UP*cut.y)))
 
-func cabochon(axes:=Vector3(1.04,0.53,0.815),effect:=0) -> ArrayMesh:
+func cabochon(axes:=Vector3(1.04,0.53,0.815),effect:=0,base_depth:=0.315) -> ArrayMesh:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for j in 41:
@@ -220,7 +221,7 @@ func cabochon(axes:=Vector3(1.04,0.53,0.815),effect:=0) -> ArrayMesh:
 		for i in 80:
 			var a := i * TAU / 80
 			var pos := Vector3(cos(a)*sin(t),cos(t),sin(a)*sin(t))
-			var size:=Vector3(axes.x,axes.y if pos.y>0 else 0.315,axes.z)
+			var size:=Vector3(axes.x,axes.y if pos.y>0 else base_depth,axes.z)
 			var normal:Vector3=pos/size
 			if effect==2:
 				pos.x*=1.0+0.21*pos.z

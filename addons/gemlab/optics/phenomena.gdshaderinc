@@ -138,6 +138,16 @@ vec3 polished(vec3 p,vec3 n,vec3 eye,vec3 light){
 			tone*=1.0-0.86*bubble;
 			flash+=bubble*vec3(1.34,0.8,0.25)*(0.24+1.79*bell((d-0.73)*7.0))*smoothstep(-0.11,0.095,dot(offset,light));
 		}
+	}else if(phenomenon==15){
+		// Pearl: a broad, soft reflection with a shifting nacre overtone.
+		float shell=noise3(p*3.2)+0.23*noise3(p*13.0)+0.035*noise3(p*78.0);
+		float angle=clamp(dot(n,half_v),0.0,1.0);
+		float phase=0.82*(1.0-facing)+0.63*angle+0.41*shell+0.13*p.x;
+		vec3 iridescence=cos(TAU*(phase+vec3(0.16,0.76,0.49)));
+		vec3 body=mix(vec3(0.088,0.074,0.13),vec3(0.68,0.59,0.55),smoothstep(0.11,1.0,lambert));
+		tone=body*(0.79+0.2*shell)*(1.0+power*iridescence*0.34);
+		flash=(vec3(0.43,0.49,0.59)+0.19*iridescence*power)*pow(1.0-facing,1.4);
+		flash+=vec3(1.0,0.98,0.94)*(0.29*pow(angle,11.0)+2.95*pow(angle,115.0));
 	}else{
 		bool copper=phenomenon==5;
 		float grain=noise3(p*54.0);
