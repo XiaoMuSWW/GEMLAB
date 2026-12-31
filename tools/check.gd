@@ -40,9 +40,9 @@ func verify() -> void:
 	root.add_child(demo)
 	await process_frame
 	check(demo.ui.entries.size()==CUTS.size(),"Catalog size")
-	var planes_by_id:={"diamond":89,"ruby":91,"emerald":70,"calcite":58,"agate":0,"star_sapphire":0,"black_opal":0,"moonstone":0,"tiger_eye":0,"sunstone":0,"lapis":0,"watermelon":65,"ametrine":70,"alexandrite":82,"tanzanite":85,"labradorite":0}
-	var spreads:={"diamond":0.044,"ruby":0.018,"emerald":0.014,"calcite":0.02275,"agate":0,"star_sapphire":0,"black_opal":0,"moonstone":0,"tiger_eye":0,"sunstone":0,"lapis":0,"watermelon":0.017,"ametrine":0.013,"alexandrite":0.015,"tanzanite":0.03,"labradorite":0}
-	var polished_ids:={"labradorite":11}
+	var planes_by_id:={"diamond":89,"ruby":91,"emerald":70,"calcite":58,"agate":0,"star_sapphire":0,"black_opal":0,"moonstone":0,"tiger_eye":0,"sunstone":0,"lapis":0,"watermelon":65,"ametrine":70,"alexandrite":82,"tanzanite":85,"labradorite":0,"malachite":0}
+	var spreads:={"diamond":0.044,"ruby":0.018,"emerald":0.014,"calcite":0.02275,"agate":0,"star_sapphire":0,"black_opal":0,"moonstone":0,"tiger_eye":0,"sunstone":0,"lapis":0,"watermelon":0.017,"ametrine":0.013,"alexandrite":0.015,"tanzanite":0.03,"labradorite":0,"malachite":0}
+	var polished_ids:={"labradorite":11,"malachite":12}
 	var seen: Dictionary = {}
 	for i in demo.ui.entries.size():
 		demo.select(i)

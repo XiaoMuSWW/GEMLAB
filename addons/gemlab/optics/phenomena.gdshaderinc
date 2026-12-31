@@ -86,6 +86,22 @@ vec3 polished(vec3 p,vec3 n,vec3 eye,vec3 light){
 		spectrum=mix(spectrum,vec3(1.14,0.72,0.09),smoothstep(0.89,1.13,chroma));
 		tone=vec3(0.036,0.056,0.065)*(0.48+0.64*haze+0.43*plane)*mix(0.47,1.0,streak);
 		flash=spectrum*power*sheen*streak*(0.57+0.77*facing);
+	}else if(phenomenon==12){
+		// Malachite: nested growth fronts from neighbouring centres.
+		vec3 v=p+0.033*noise3(p*6.0)+0.01*noise3(p*17.0);
+		float r=length((v-vec3(-0.36,0.85,0.13))*vec3(1.1,0.38,1.0));
+		float b=length((v-vec3(0.54,0.77,-0.23))*vec3(1.0,0.42,0.96));
+		float c=length((v-vec3(0.34,-0.35,0.89))*vec3(1.0,0.42,1.1));
+		float h=max(0.22-abs(r-b),0.0);
+		r=min(r,b)-h*h/0.88;
+		h=max(0.27-abs(r-c),0.0);
+		r=min(r,c)-h*h/1.08;
+		float phase=TAU*(r*6.3+0.095*sin(18.0*r)+0.064*sin(39.0*r));
+		float band=0.46+0.32*sin(phase)+0.15*cos(phase*2.4)+0.07*sin(phase*5.0);
+		float thread=pow(max(0.0,cos(phase*1.46)),12.0);
+		vec3 rings=mix(vec3(0.001,0.012,0.006),vec3(0.022,0.38,0.133),band*band);
+		rings+=thread*vec3(0.092,0.24,0.089)*(0.3+band);
+		tone=mix(vec3(0.009,0.145,0.056),rings,power)*(0.76+0.4*noise3(p*105.0));
 	}else{
 		bool copper=phenomenon==5;
 		float grain=noise3(p*54.0);

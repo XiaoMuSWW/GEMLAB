@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="GemSpecimen" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://ui/specimen.gd" id="1"]
+[ext_resource type="ArrayMesh" path="res://addons/gemlab/meshes/malachite.res" id="2"]
+[ext_resource type="ShaderMaterial" path="res://addons/gemlab/materials/malachite.tres" id="3"]
+[ext_resource type="Texture2D" path="res://ui/malachite.png" id="4"]
+
+[resource]
+resource_name = "孔雀石"
+script = ExtResource("1")
+"中文名" = "孔雀石"
+"英文名" = "MALACHITE"
+"切型" = "椭圆弧面"
+"特征标题" = "同心环带"
+"观察提示" = "找出两处环带的中心。沿着深绿\n细线看，圆弧在相遇处收拢。"
+"滑杆名称" = "环带对比"
+mesh = ExtResource("2")
+material = ExtResource("3")
+thumbnail = ExtResource("4")
+"初始角度" = Vector3(61, 9, -16)
+"展示比例" = 0.96
+"悬浮高度" = 0
+"反光颜色" = Color(0.15, 0.72, 0.46, 1)
+"透光强度" = 0.36
+"启用闪光" = false
+"重影参照线" = false
+"图标" = "bands"
+"滑杆参数" = "effect_strength"
+"对照参数" = "effect_strength"
+"最小值" = 0
+"最大值" = 1
+"小数位" = 2

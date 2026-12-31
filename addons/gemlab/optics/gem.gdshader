@@ -16,7 +16,7 @@ uniform float roughness : hint_range(0, 1) = 0.045;
 uniform float fire_gain : hint_range(0, 4) = 1.0;
 uniform int bounces : hint_range(1, 9) = 6;
 group_uniforms Character;
-uniform int phenomenon : hint_enum("Classic","Star","Opal","Moon","Tiger","Copper","Lapis","Watermelon","Ametrine","Alexandrite","Tanzanite","Labradorite") = 0;
+uniform int phenomenon : hint_enum("Classic","Star","Opal","Moon","Tiger","Copper","Lapis","Watermelon","Ametrine","Alexandrite","Tanzanite","Labradorite","Malachite") = 0;
 uniform float effect_strength : hint_range(0,1) = 0.0;
 uniform float fluorescence : hint_range(0,1) = 0;
 uniform float inclusions : hint_range(0,1) = 0;

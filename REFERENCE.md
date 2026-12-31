@@ -12,7 +12,7 @@ Godot 4.8，GL Compatibility。用 F5 运行 [主场景](main.tscn)。点击底�
 
 ## 在 Godot 里改文字
 
-1. 双击 [Gallery.tscn](ui/Gallery.tscn)，选中根节点 Gallery，切换到 2D 视图。在检查器的「图鉴」里将「预览编号」设为 1–16。这里使用标本缩略图预览文字排版。运行 [主场景](main.tscn) 才会显示实时光学、底座和完整交互。
+1. 双击 [Gallery.tscn](ui/Gallery.tscn)，选中根节点 Gallery，切换到 2D 视图。在检查器的「图鉴」里将「预览编号」设为 1–17。这里使用标本缩略图预览文字排版。运行 [主场景](main.tscn) 才会显示实时光学、底座和完整交互。
 2. 在「标本列表」里展开对应的资源，或在文件系统里直接双击 [钻石](catalog/diamond.tres)、[星光蓝宝石](catalog/star_sapphire.tres) 等资源。在「标本文案」里改中文名、英文名、切型、特征标题、观察提示、滑杆名称。观察提示支持回车换行，推荐两三行短句。保存资源即可，改名不需要重命名文件。
 3. 在 Gallery 根节点的「界面文字」「版式」「配色」里调整共用标题、按钮、光源名称、字号、偏移、浮现时间和颜色。保留光源和调节名称的顺序，以便它们与各自的功能对应。
 4. 直接拖动「标本列表」条目调整顺序。要新增标本，复制一份独立的 .tres，替换 mesh、material、thumbnail，设置初始角度、比例以及特征控制，然后拖入列表。调整材质前也请复制材质，避免改到共享预设。列表每五颗自动分页，缺少网格、材质或缩略图的条目会跳过。
@@ -37,6 +37,7 @@ Godot 4.8，GL Compatibility。用 F5 运行 [主场景](main.tscn)。点击底�
 | 3 | [变石](catalog/alexandrite.tres) | 光源变色 | [椭圆明亮式](addons/gemlab/examples/alexandrite.tscn) |
 | 3 | [坦桑石](catalog/tanzanite.tres) | 多色性 | [三角明亮式](addons/gemlab/examples/tanzanite.tscn) |
 | 4 | [拉长石](catalog/labradorite.tres) | 片状晕彩 | [枕形弧面](addons/gemlab/examples/labradorite.tscn) |
+| 4 | [孔雀石](catalog/malachite.tres) | 同心环带 | [椭圆弧面](addons/gemlab/examples/malachite.tscn) |
 
 ## 第四页的抛光材质
 
@@ -45,6 +46,7 @@ Godot 4.8，GL Compatibility。用 F5 运行 [主场景](main.tscn)。点击底�
 | 标本与资料 | 预设折射率 | 表现方式 |
 |---|---|---|
 | [拉长石](https://www.gemsociety.org/article/labradorite-jewelry-and-gemstone-information/) | 1.566 | 参考范围 1.560–1.572。层片取向与观察方向决定蓝绿至金色晕彩。 |
+| [孔雀石](https://www.gemsociety.org/article/malachite-jewelry-and-gemstone-information/) | 1.850 | 采用块状材料的平均读数。以相互交叠的生长中心模拟绿色环带。 |
 
 ## 在自己的场景使用
 

@@ -3,7 +3,7 @@
 extends SceneTree
 
 const Fit := preload("res://addons/gemlab/optics/fit.gd")
-const NAMES := ["diamond","ruby","emerald","calcite","agate","star_sapphire","black_opal","moonstone","tiger_eye","sunstone","lapis","watermelon","ametrine","alexandrite","tanzanite","labradorite"]
+const NAMES := ["diamond","ruby","emerald","calcite","agate","star_sapphire","black_opal","moonstone","tiger_eye","sunstone","lapis","watermelon","ametrine","alexandrite","tanzanite","labradorite","malachite"]
 var planes: Array[Plane] = []
 
 func _initialize() -> void:
@@ -42,6 +42,7 @@ func _initialize() -> void:
 			14:
 				trigonal()
 			15: mesh=cabochon(Vector3(1.02,0.51,0.8),5)
+			16: mesh=cabochon(Vector3(1.045,0.54,0.76))
 		if not planes.is_empty():
 			mesh=polyhedron(stretch)
 		var path: String = "res://addons/gemlab/materials/" + NAMES[id] + ".tres"

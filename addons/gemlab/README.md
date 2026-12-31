@@ -22,6 +22,7 @@ material_override = fit.apply(mesh, ruby)
 | 金属闪点 | 日光石 sunstone、青金石 lapis |
 | 分色、变色、多色性 | 西瓜碧玺 watermelon、紫黄晶 ametrine、变石 alexandrite、坦桑石 tanzanite |
 | 片状晕彩 | 拉长石 [labradorite](examples/labradorite.tscn) |
+| 同心环带 | 孔雀石 [malachite](examples/malachite.tscn) |
 
 ## 常用调节
 
