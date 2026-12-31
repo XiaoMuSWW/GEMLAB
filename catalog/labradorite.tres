@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="GemSpecimen" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://ui/specimen.gd" id="1"]
+[ext_resource type="ArrayMesh" path="res://addons/gemlab/meshes/labradorite.res" id="2"]
+[ext_resource type="ShaderMaterial" path="res://addons/gemlab/materials/labradorite.tres" id="3"]
+[ext_resource type="Texture2D" path="res://ui/labradorite.png" id="4"]
+
+[resource]
+resource_name = "拉长石"
+script = ExtResource("1")
+"中文名" = "拉长石"
+"英文名" = "LABRADORITE"
+"切型" = "枕形弧面"
+"特征标题" = "片状晕彩"
+"观察提示" = "慢慢转动，蓝绿光会沿层片\n掠过，转到侧面又隐入灰底。"
+"滑杆名称" = "晕彩强度"
+mesh = ExtResource("2")
+material = ExtResource("3")
+thumbnail = ExtResource("4")
+"初始角度" = Vector3(58, -8, 12)
+"展示比例" = 0.94
+"悬浮高度" = 0
+"反光颜色" = Color(0.15, 0.63, 0.87, 1)
+"透光强度" = 0.55
+"启用闪光" = false
+"重影参照线" = false
+"图标" = "prism"
+"滑杆参数" = "effect_strength"
+"对照参数" = "effect_strength"
+"最小值" = 0
+"最大值" = 1
+"小数位" = 2

@@ -2,7 +2,7 @@
 
 ![GEMLAB 红宝石实机渲染](promo/Gem-Lab-Cover.png)
 
-给 3D 模型添加宝石材质，或直接拖入一颗切好的宝石。内含 **15 种预设**，可以观察钻石火彩、方解石双折射、欧泊变彩和蓝宝石星光。已在 Godot 4.8 的 Compatibility 渲染器中测试。
+给 3D 模型添加宝石材质，或直接拖入一颗切好的宝石。内含 **16 种预设**，可以观察钻石火彩、方解石双折射、欧泊变彩和蓝宝石星光。已在 Godot 4.8 的 Compatibility 渲染器中测试。
 
 **[下载着色器包](https://github.com/XiaoMuSWW/GEMLAB/releases/latest/download/GEMLAB.zip)** · [下载完整展示工程](https://github.com/XiaoMuSWW/GEMLAB/archive/refs/heads/main.zip) · [参数与资料来源](REFERENCE.md)
 

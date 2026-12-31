@@ -19,6 +19,7 @@
 [ext_resource type="Resource" path="res://catalog/ametrine.tres" id="ametrine"]
 [ext_resource type="Resource" path="res://catalog/alexandrite.tres" id="alexandrite"]
 [ext_resource type="Resource" path="res://catalog/tanzanite.tres" id="tanzanite"]
+[ext_resource type="Resource" path="res://catalog/labradorite.tres" id="labradorite"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_yeilb"]
 shader = ExtResource("6_5vw27")
@@ -32,7 +33,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("ui")
-"标本列表" = Array[ExtResource("spec")]([ExtResource("diamond"), ExtResource("ruby"), ExtResource("emerald"), ExtResource("calcite"), ExtResource("agate"), ExtResource("star_sapphire"), ExtResource("black_opal"), ExtResource("moonstone"), ExtResource("tiger_eye"), ExtResource("sunstone"), ExtResource("lapis"), ExtResource("watermelon"), ExtResource("ametrine"), ExtResource("alexandrite"), ExtResource("tanzanite")])
+"标本列表" = Array[ExtResource("spec")]([ExtResource("diamond"), ExtResource("ruby"), ExtResource("emerald"), ExtResource("calcite"), ExtResource("agate"), ExtResource("star_sapphire"), ExtResource("black_opal"), ExtResource("moonstone"), ExtResource("tiger_eye"), ExtResource("sunstone"), ExtResource("lapis"), ExtResource("watermelon"), ExtResource("ametrine"), ExtResource("alexandrite"), ExtResource("tanzanite"), ExtResource("labradorite")])
 "标题" = "宝石"
 
 [node name="GodotLogo" type="Sprite2D" parent="." unique_id=2047282750]

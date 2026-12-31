@@ -2,6 +2,7 @@
 extends SceneTree
 
 const Fit := preload("res://addons/gemlab/optics/fit.gd")
+const CUTS = preload("res://tools/cut_stones.gd").NAMES
 var failures := 0
 
 func check(condition: bool, message: String) -> void:
@@ -20,7 +21,7 @@ func check_gallery_startup() -> void:
 	placeholder.name = "Gallery"
 	recovered.get_node("Overlay").add_child(placeholder)
 	root.add_child(recovered)
-	check(recovered.ui != null and recovered.shape.size() == 15, "Gallery placeholder recovery")
+	check(recovered.ui != null and recovered.shape.size() == CUTS.size(), "Gallery placeholder recovery")
 	recovered.turn_page(1)
 	check(recovered.index == 5 and recovered.stone.mesh != null, "Paging after recovery")
 	recovered.free()
@@ -38,13 +39,17 @@ func verify() -> void:
 	var demo = preload("res://main.tscn").instantiate()
 	root.add_child(demo)
 	await process_frame
-	check(demo.ui.entries.size()==15,"Catalog size")
-	var planes_by_id:={"diamond":89,"ruby":91,"emerald":70,"calcite":58,"agate":0,"star_sapphire":0,"black_opal":0,"moonstone":0,"tiger_eye":0,"sunstone":0,"lapis":0,"watermelon":65,"ametrine":70,"alexandrite":82,"tanzanite":85}
-	var spreads:={"diamond":0.044,"ruby":0.018,"emerald":0.014,"calcite":0.02275,"agate":0,"star_sapphire":0,"black_opal":0,"moonstone":0,"tiger_eye":0,"sunstone":0,"lapis":0,"watermelon":0.017,"ametrine":0.013,"alexandrite":0.015,"tanzanite":0.03}
+	check(demo.ui.entries.size()==CUTS.size(),"Catalog size")
+	var planes_by_id:={"diamond":89,"ruby":91,"emerald":70,"calcite":58,"agate":0,"star_sapphire":0,"black_opal":0,"moonstone":0,"tiger_eye":0,"sunstone":0,"lapis":0,"watermelon":65,"ametrine":70,"alexandrite":82,"tanzanite":85,"labradorite":0}
+	var spreads:={"diamond":0.044,"ruby":0.018,"emerald":0.014,"calcite":0.02275,"agate":0,"star_sapphire":0,"black_opal":0,"moonstone":0,"tiger_eye":0,"sunstone":0,"lapis":0,"watermelon":0.017,"ametrine":0.013,"alexandrite":0.015,"tanzanite":0.03,"labradorite":0}
+	var polished_ids:={"labradorite":11}
+	var seen: Dictionary = {}
 	for i in demo.ui.entries.size():
 		demo.select(i)
 		var entry=demo.ui.entries[i]
 		var key:String=entry.mesh.resource_path.get_file().get_basename()
+		check(key in CUTS and not seen.has(key), "Unknown or duplicate: "+key)
+		seen[key]=true
 		check(entry.thumbnail!=null and entry.观察提示!="" and entry.中文名!="","Missing specimen info "+key)
 		check(entry.material.get_shader_parameter(entry.滑杆参数)>0,"Inactive primary control "+key)
 		var sample: MeshInstance3D=load("res://addons/gemlab/examples/"+key+".tscn").instantiate()
@@ -65,6 +70,8 @@ func verify() -> void:
 		demo.ui.toggle_lens()
 		check(view.render_target_update_mode==SubViewport.UPDATE_DISABLED,"Background loupe still active")
 		var count: int=preset.get_shader_parameter("facet_count")
+		if key in polished_ids:
+			check(preset.get_shader_parameter("phenomenon")==polished_ids[key],"Wrong effect for "+key)
 		check(count==planes_by_id[key],"Plane count")
 		var planes: PackedVector4Array=preset.get_shader_parameter("facets")
 		for j in count:
@@ -105,7 +112,7 @@ func verify() -> void:
 	demo.turn_page(1)
 	check(demo.index==0,"Page wraparound")
 	demo.turn_page(-1)
-	check(demo.index==10,"Reverse page wraparound")
+	check(demo.index==floori(float(CUTS.size()-1)/demo.ui.PAGE_SIZE)*demo.ui.PAGE_SIZE,"Reverse page wraparound")
 	demo.select(4)
 	var prior = demo.rotation_q
 	demo.press(Vector2(500,300))

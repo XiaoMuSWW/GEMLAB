@@ -16,7 +16,7 @@ uniform float roughness : hint_range(0, 1) = 0.045;
 uniform float fire_gain : hint_range(0, 4) = 1.0;
 uniform int bounces : hint_range(1, 9) = 6;
 group_uniforms Character;
-uniform int phenomenon : hint_enum("Classic","Star","Opal","Moon","Tiger","Copper","Lapis","Watermelon","Ametrine","Alexandrite","Tanzanite") = 0;
+uniform int phenomenon : hint_enum("Classic","Star","Opal","Moon","Tiger","Copper","Lapis","Watermelon","Ametrine","Alexandrite","Tanzanite","Labradorite") = 0;
 uniform float effect_strength : hint_range(0,1) = 0.0;
 uniform float fluorescence : hint_range(0,1) = 0;
 uniform float inclusions : hint_range(0,1) = 0;
@@ -182,7 +182,7 @@ vec3 trace_gem(vec3 p, vec3 incident, vec3 normal, float ri, float spread, vec3 
 		vec3 travel=normalize(ray+walk);
 		float t=next_hit(p,travel,n);
 		if(t>1e7){break;}
-		if(phenomenon>=7){
+		if(phenomenon>=7 && phenomenon<=10){
 			coeff=crystal_absorption(p+travel*t*0.5,travel)*density;
 		}
 		p+=travel*t;
@@ -257,7 +257,7 @@ void fragment(){
 	float f=schlick(cosi,ior);
 	vec3 local=(position_local-bounds_center)/half_size;
 	vec3 body;
-	bool smooth_gem=phenomenon>0 && phenomenon<=6;
+	bool smooth_gem=(phenomenon>0 && phenomenon<=6) || phenomenon>=11;
 	if(smooth_gem){
 		body=polished(local,n,-incoming,normalize(transpose(world)*sun_dir));
 	}else if(banded){
@@ -287,9 +287,9 @@ void fragment(){
 	}
 	float direct=pow(max(0.0,dot(refl,sun_dir)),mix(1100.0,38.0,roughness));
 	vec3 surface=room(refl)*(smooth_gem?0.27:(banded?0.48:1.0))+sunlight*direct*(smooth_gem?9.0:65.0)*light_energy;
-	vec3 pigment=phenomenon>=7?crystal_absorption(position_local,incoming):absorption;
+	vec3 pigment=phenomenon>=7 && phenomenon<=10?crystal_absorption(position_local,incoming):absorption;
 	vec3 tint=exp(-1.56*pigment*density);
-	if(phenomenon>=7){
+	if(phenomenon>=7 && phenomenon<=10){
 		if(phenomenon==7){
 			body=body*exp(-0.42*pigment*density*effect_strength)+0.034*tint;
 		}else{

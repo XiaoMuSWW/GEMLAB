@@ -71,6 +71,21 @@ vec3 polished(vec3 p,vec3 n,vec3 eye,vec3 light){
 		tone=mix(vec3(0.021,0.005,0.002),vec3(0.5,0.16,0.013),band*band)*fine;
 		float r=q.x+0.27*q.z+0.21*(band-0.5);
 		flash=vec3(1.35,0.66,0.12)*power*fine*(0.16+band)*(bell(11.0*r)+0.39*bell(4.0*r));
+	}else if(phenomenon==11){
+		// Labradorite: neighbouring lamellar domains share a preferred direction.
+		vec3 slab=vec3(p.x+0.47*p.z,p.z-0.4*p.x,p.y);
+		float layer=slab.x+0.11*slab.y+0.08*noise3(slab*5.0);
+		float plane=noise3(vec3(layer*5.0,slab.y*1.4,slab.z*0.82));
+		float seam=noise3(vec3(layer*94.0,slab.y*1.5,slab.z*3.0));
+		float crack=abs(noise3(slab*3.2)+0.058*noise3(p*33.0)-0.51);
+		float streak=smoothstep(0.002,0.038,crack+0.028*seam)*(0.67+0.59*seam);
+		float a=half_v.x+0.33*half_v.z+0.24-0.63*(plane-0.5);
+		float sheen=bell(6.4*a)*smoothstep(0.18,0.68,plane+0.25*haze);
+		float chroma=0.71*plane+0.115*seam+0.255*haze+0.5*a;
+		vec3 spectrum=mix(vec3(0.024,0.07,0.92),vec3(0.003,0.54,0.9),smoothstep(0.42,0.85,chroma));
+		spectrum=mix(spectrum,vec3(1.14,0.72,0.09),smoothstep(0.89,1.13,chroma));
+		tone=vec3(0.036,0.056,0.065)*(0.48+0.64*haze+0.43*plane)*mix(0.47,1.0,streak);
+		flash=spectrum*power*sheen*streak*(0.57+0.77*facing);
 	}else{
 		bool copper=phenomenon==5;
 		float grain=noise3(p*54.0);

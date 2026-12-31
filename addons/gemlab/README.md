@@ -21,6 +21,7 @@ material_override = fit.apply(mesh, ruby)
 | 星光、变彩、月光、猫眼 | 星光蓝宝石 star_sapphire、黑欧泊 black_opal、月光石 moonstone、虎眼石 tiger_eye |
 | 金属闪点 | 日光石 sunstone、青金石 lapis |
 | 分色、变色、多色性 | 西瓜碧玺 watermelon、紫黄晶 ametrine、变石 alexandrite、坦桑石 tanzanite |
+| 片状晕彩 | 拉长石 [labradorite](examples/labradorite.tscn) |
 
 ## 常用调节
 
