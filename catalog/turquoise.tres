@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="GemSpecimen" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://ui/specimen.gd" id="1"]
+[ext_resource type="ArrayMesh" path="res://addons/gemlab/meshes/turquoise.res" id="2"]
+[ext_resource type="ShaderMaterial" path="res://addons/gemlab/materials/turquoise.tres" id="3"]
+[ext_resource type="Texture2D" path="res://ui/turquoise.png" id="4"]
+
+[resource]
+resource_name = "绿松石"
+script = ExtResource("1")
+"中文名" = "绿松石"
+"英文名" = "TURQUOISE"
+"切型" = "水滴弧面"
+"特征标题" = "围岩网脉"
+"观察提示" = "循着蓝色表面的褐色细线，\n看看它们如何在边缘分叉。"
+"滑杆名称" = "网脉深浅"
+mesh = ExtResource("2")
+material = ExtResource("3")
+thumbnail = ExtResource("4")
+"初始角度" = Vector3(64, -4, 17)
+"展示比例" = 0.95
+"悬浮高度" = 0
+"反光颜色" = Color(0.14, 0.79, 0.85, 1)
+"透光强度" = 0.28
+"启用闪光" = false
+"重影参照线" = false
+"图标" = "branch"
+"滑杆参数" = "effect_strength"
+"对照参数" = "effect_strength"
+"最小值" = 0
+"最大值" = 1
+"小数位" = 2

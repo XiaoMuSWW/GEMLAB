@@ -102,6 +102,21 @@ vec3 polished(vec3 p,vec3 n,vec3 eye,vec3 light){
 		vec3 rings=mix(vec3(0.001,0.012,0.006),vec3(0.022,0.38,0.133),band*band);
 		rings+=thread*vec3(0.092,0.24,0.089)*(0.3+band);
 		tone=mix(vec3(0.009,0.145,0.056),rings,power)*(0.76+0.4*noise3(p*105.0));
+	}else if(phenomenon==13){
+		// Turquoise: irregular matrix with finer branches in the porous margins.
+		float grain=noise3(p*130.0);
+		float speck=noise3(p*36.0);
+		vec3 base=p+0.095*noise3(p*7.1)+0.024*speck+0.01*grain;
+		float rock=noise3(base*3.1);
+		float a=abs(rock+0.085*noise3(base*13.0)-0.54);
+		float b=abs(noise3(base*7.8+2.0)-0.51);
+		float main_vein=1.0-smoothstep(0.009,0.021+0.03*speck*grain,a);
+		float branch=(1.0-smoothstep(0.004,0.026,b))*(1.0-smoothstep(0.03,0.19,a));
+		float matrix=max(main_vein,branch*0.98);
+		vec3 blue=mix(vec3(0.012,0.32,0.58),vec3(0.038,0.73,0.65),smoothstep(0.15,0.84,rock+0.11*speck));
+		blue*=0.71+0.29*grain+0.22*speck;
+		vec3 host=mix(vec3(0.018,0.009,0.005),vec3(0.35,0.15,0.038),grain*grain*speck);
+		tone=mix(blue,host,power*matrix);
 	}else{
 		bool copper=phenomenon==5;
 		float grain=noise3(p*54.0);
