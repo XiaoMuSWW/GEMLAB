@@ -117,6 +117,27 @@ vec3 polished(vec3 p,vec3 n,vec3 eye,vec3 light){
 		blue*=0.71+0.29*grain+0.22*speck;
 		vec3 host=mix(vec3(0.018,0.009,0.005),vec3(0.35,0.15,0.038),grain*grain*speck);
 		tone=mix(blue,host,power*matrix);
+	}else if(phenomenon==14){
+		// Amber: warm transmission, curling resin strands and trapped bubbles.
+		vec3 inside=p-0.35*facing*eye;
+		float swirl=inside.z+0.21*inside.x+0.37*sin(inside.x*3.0+inside.y*1.75)+0.28*noise3(inside*4.7);
+		float resin=noise3(vec3(swirl*5.0,inside.x*1.8,inside.y*1.8));
+		float curl=noise3(vec3(swirl*37.0,inside.x*2.2,inside.y*1.4));
+		float path=0.51+1.12*facing+power*(resin-0.5)*1.5;
+		tone=vec3(1.35,0.87,0.28)*exp(-vec3(0.71,2.24,5.35)*path);
+		tone+=power*vec3(0.38,0.12,0.005)*smoothstep(0.42,0.88,curl)*resin;
+		flash=vec3(0.99,0.37,0.03)*pow(1.0-facing,1.8)*(0.36+haze);
+		for(int i=0;i<3;i++){
+			float layer=float(i);
+			vec3 cell=(p-eye*(0.04+layer*0.14)*facing)*vec3(9.0,5.0,6.0)*(1.0+0.47*layer);
+			float seed=hash3(floor(cell));
+			vec3 offset=fract(cell)-vec3(0.35+0.28*seed,0.5,0.5);
+			float size=0.13+0.15*hash3(floor(cell)+3.0);
+			float d=length(offset)/size;
+			float bubble=power*smoothstep(0.82,0.96,seed)*(1.0-smoothstep(0.76,1.05,d));
+			tone*=1.0-0.86*bubble;
+			flash+=bubble*vec3(1.34,0.8,0.25)*(0.24+1.79*bell((d-0.73)*7.0))*smoothstep(-0.11,0.095,dot(offset,light));
+		}
 	}else{
 		bool copper=phenomenon==5;
 		float grain=noise3(p*54.0);

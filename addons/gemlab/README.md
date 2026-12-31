@@ -24,6 +24,7 @@ material_override = fit.apply(mesh, ruby)
 | 片状晕彩 | 拉长石 [labradorite](examples/labradorite.tscn) |
 | 同心环带 | 孔雀石 [malachite](examples/malachite.tscn) |
 | 围岩网脉 | 绿松石 [turquoise](examples/turquoise.tscn) |
+| 树脂流纹 | 琥珀 [amber](examples/amber.tscn) |
 
 ## 常用调节
 

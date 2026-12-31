@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="GemSpecimen" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://ui/specimen.gd" id="1"]
+[ext_resource type="ArrayMesh" path="res://addons/gemlab/meshes/amber.res" id="2"]
+[ext_resource type="ShaderMaterial" path="res://addons/gemlab/materials/amber.tres" id="3"]
+[ext_resource type="Texture2D" path="res://ui/amber.png" id="4"]
+
+[resource]
+resource_name = "琥珀"
+script = ExtResource("1")
+"中文名" = "琥珀"
+"英文名" = "AMBER"
+"切型" = "长椭圆弧面"
+"特征标题" = "树脂流纹"
+"观察提示" = "转动琥珀，留意蜜色深处的\n流纹，以及纹间零星的气泡。"
+"滑杆名称" = "流纹强度"
+mesh = ExtResource("2")
+material = ExtResource("3")
+thumbnail = ExtResource("4")
+"初始角度" = Vector3(50, 10, -19)
+"展示比例" = 0.97
+"悬浮高度" = 0
+"反光颜色" = Color(0.98, 0.54, 0.13, 1)
+"透光强度" = 0.93
+"启用闪光" = false
+"重影参照线" = false
+"图标" = "bands"
+"滑杆参数" = "effect_strength"
+"对照参数" = "effect_strength"
+"最小值" = 0
+"最大值" = 1
+"小数位" = 2
